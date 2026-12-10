@@ -43,6 +43,18 @@
 		"onSale": {
 			"type": "boolean",
 			"default": false
+		},
+		"categoryMatch": {
+			"type": "string",
+			"enum": [
+				"any",
+				"all"
+			],
+			"default": "any"
+		},
+		"emptyMessage": {
+			"type": "string",
+			"default": ""
 		}
 	},
 	"supports": {
