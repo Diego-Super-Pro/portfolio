@@ -79,7 +79,7 @@
 	}
 
 	function Edit({ attributes, setAttributes }) {
-		const { category, categories, columns, heading, limit, sort, onSale } = attributes;
+		const { category, categories, categoryMatch, columns, emptyMessage, heading, limit, sort, onSale } = attributes;
 		const selected = categories.length ? categories : (category ? [category] : []);
 
 		return el(Fragment, null,
@@ -88,6 +88,15 @@
 					el(CategoryPicker, {
 						selected,
 						onChange: (values) => setAttributes({ categories: values, category: '' }),
+					}),
+					selected.length > 1 && el(SelectControl, {
+						label: __('Match selected categories', domain),
+						value: categoryMatch,
+						options: [
+							{ label: __('Any selected category', domain), value: 'any' },
+							{ label: __('All selected categories', domain), value: 'all' },
+						],
+						onChange: (value) => setAttributes({ categoryMatch: value }),
 					}),
 					el(ToggleControl, {
 						label: __('Only products on sale', domain),
@@ -111,6 +120,11 @@
 						label: __('Optional heading', domain),
 						value: heading,
 						onChange: (value) => setAttributes({ heading: value }),
+					}),
+					el(TextControl, {
+						label: __('Message when filters return no products', domain),
+						value: emptyMessage,
+						onChange: (value) => setAttributes({ emptyMessage: value }),
 					}),
 					el(RangeControl, {
 						label: __('Maximum products', domain), min: 1, max: 12,
