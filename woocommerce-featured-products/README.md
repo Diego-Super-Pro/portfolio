@@ -11,3 +11,7 @@ A standalone Gutenberg block for curating featured WooCommerce products. The Rea
 5. Try a search with no results and verify that an existing selection can still be removed. If a saved block uses the original category field, its category remains active until the selection changes.
 
 The editor uses WordPress-provided React packages and requires no build step. WooCommerce handles storefront visibility, queries, and product templates. This sample was built with AI assistance.
+
+## Automated checks
+
+Run `node --test editor.test.js` in this directory. The tests cover dynamic registration, preview attributes, and multi-category editor controls. For storefront acceptance, also switch between matching any or all categories and test the empty-results message with a category containing no featured products.
