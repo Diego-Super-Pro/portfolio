@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Featured Products for WooCommerce
  * Description: A Gutenberg block that displays featured WooCommerce products.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
@@ -20,8 +20,8 @@ function portfolio_featured_products_register() {
 	wp_register_script(
 		'portfolio-featured-products-editor',
 		plugins_url( 'editor.js', __FILE__ ),
-		array( 'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element', 'wp-i18n', 'wp-server-side-render' ),
-		'1.0.0',
+		array( 'wp-api-fetch', 'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element', 'wp-i18n', 'wp-server-side-render' ),
+		'1.1.0',
 		true
 	);
 
