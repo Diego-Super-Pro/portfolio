@@ -1,0 +1,23 @@
+{
+	"apiVersion": 3,
+	"name": "portfolio/featured-products",
+	"title": "Featured Products",
+	"category": "widgets",
+	"icon": "star-filled",
+	"description": "Display featured WooCommerce products, optionally filtered by category.",
+	"textdomain": "portfolio-featured-products",
+	"attributes": {
+		"category": {
+			"type": "string",
+			"default": ""
+		},
+		"limit": {
+			"type": "integer",
+			"default": 4
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "portfolio-featured-products-editor"
+}
