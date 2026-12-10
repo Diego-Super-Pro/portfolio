@@ -14,6 +14,35 @@
 		"limit": {
 			"type": "integer",
 			"default": 4
+		},
+		"categories": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "string"
+			}
+		},
+		"columns": {
+			"type": "integer",
+			"default": 4
+		},
+		"heading": {
+			"type": "string",
+			"default": ""
+		},
+		"sort": {
+			"type": "string",
+			"default": "newest",
+			"enum": [
+				"newest",
+				"price-low",
+				"price-high",
+				"popular"
+			]
+		},
+		"onSale": {
+			"type": "boolean",
+			"default": false
 		}
 	},
 	"supports": {
