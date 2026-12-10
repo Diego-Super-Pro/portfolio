@@ -22,6 +22,7 @@ function portfolio_featured_products_render( $attributes ) {
 	}
 
 	$filters = '';
+	$operator = ( $attributes['categoryMatch'] ?? 'any' ) === 'all' ? 'AND' : 'IN';
 	if ( ! empty( $categories ) ) {
 		$slugs = array();
 		foreach ( array_slice( $categories, 0, 20 ) as $category ) {
@@ -36,28 +37,52 @@ function portfolio_featured_products_render( $attributes ) {
 		}
 
 		if ( empty( $slugs ) ) {
-			return '';
+			return portfolio_featured_products_empty( $attributes );
 		}
 
-		$filters .= sprintf( ' category="%s" cat_operator="IN"', implode( ',', array_unique( $slugs ) ) );
+		$filters .= sprintf( ' category="%s" cat_operator="%s"', implode( ',', array_unique( $slugs ) ), $operator );
 	}
 
 	if ( ! empty( $attributes['onSale'] ) ) {
 		$filters .= ' on_sale="true"';
 	}
 
-	$products = do_shortcode(
-		sprintf( '[products visibility="featured" limit="%d" columns="%d" orderby="%s" order="%s"%s]',
-			$limit, min( $columns, $limit ), $orderby, $order, $filters
-		)
+	$shortcode = sprintf(
+		'[products visibility="featured" limit="%d" columns="%d" orderby="%s" order="%s"%s]',
+		$limit, min( $columns, $limit ), $orderby, $order, $filters
 	);
 
-	if ( '' === trim( $products ) ) {
-		return '';
+	$has_products = null;
+	$remember_results = static function ( $results ) use ( &$has_products ) {
+		if ( null === $has_products ) {
+			$has_products = ! empty( $results->ids );
+		}
+
+		return $results;
+	};
+
+	add_filter( 'woocommerce_shortcode_products_query_results', $remember_results, PHP_INT_MAX );
+	try {
+		$products = do_shortcode( $shortcode );
+	} finally {
+		remove_filter( 'woocommerce_shortcode_products_query_results', $remember_results, PHP_INT_MAX );
+	}
+
+	if ( false === $has_products || '' === trim( $products ) ) {
+		return portfolio_featured_products_empty( $attributes );
 	}
 
 	$heading = trim( $attributes['heading'] ?? '' );
 	$title   = '' === $heading ? '' : '<h2>' . esc_html( $heading ) . '</h2>';
 
 	return '<div ' . get_block_wrapper_attributes() . '>' . $title . $products . '</div>';
+}
+
+function portfolio_featured_products_empty( $attributes ) {
+	$message = trim( $attributes['emptyMessage'] ?? '' );
+	if ( '' === $message ) {
+		return '';
+	}
+
+	return '<div ' . get_block_wrapper_attributes() . '><p>' . esc_html( $message ) . '</p></div>';
 }
