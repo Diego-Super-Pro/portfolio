@@ -1,0 +1,64 @@
+{
+	"apiVersion": 3,
+	"name": "portfolio/featured-products",
+	"title": "Featured Products",
+	"category": "widgets",
+	"icon": "star-filled",
+	"description": "Display featured WooCommerce products, optionally filtered by category.",
+	"textdomain": "portfolio-featured-products",
+	"attributes": {
+		"category": {
+			"type": "string",
+			"default": ""
+		},
+		"limit": {
+			"type": "integer",
+			"default": 4
+		},
+		"categories": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "string"
+			}
+		},
+		"columns": {
+			"type": "integer",
+			"default": 4
+		},
+		"heading": {
+			"type": "string",
+			"default": ""
+		},
+		"sort": {
+			"type": "string",
+			"default": "newest",
+			"enum": [
+				"newest",
+				"price-low",
+				"price-high",
+				"popular"
+			]
+		},
+		"onSale": {
+			"type": "boolean",
+			"default": false
+		},
+		"categoryMatch": {
+			"type": "string",
+			"enum": [
+				"any",
+				"all"
+			],
+			"default": "any"
+		},
+		"emptyMessage": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "portfolio-featured-products-editor"
+}
